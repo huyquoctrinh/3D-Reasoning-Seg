@@ -8,10 +8,10 @@ accelerate launch LaMed/src/train/train.py \
     --model_type llama3-8b \
     --lora_enable True \
     --vision_tower vit3d \
-    --pretrain_vision_model ./LaMed/pretrained_model/M3D-CLIP/pretrained_ViT.bin \
+    --pretrain_vision_model /home/mamba/ML_project/Testing/Huy/volume_seg/weight/m3d_clip \
     --pretrain_mm_mlp_adapter ./LaMed/output/LaMed-Llama3-8B-pretrain-0000/mm_projector.bin \
     --segmentation_module segvol \
-    --pretrain_seg_module ./LaMed/pretrained_model/SegVol/pytorch_model.bin \
+    --pretrain_seg_module /home/mamba/ML_project/Testing/Huy/volume_seg/weight/seg_vol/pytorch_model.bin \
     --bf16 True \
     --output_dir ./LaMed/output/LaMed-Llama3-8B-finetune-0000 \
     --num_train_epochs 3 \

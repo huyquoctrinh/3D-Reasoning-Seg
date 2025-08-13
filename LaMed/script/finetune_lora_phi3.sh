@@ -3,21 +3,21 @@
 # run "accelerate config" first!
 
 
-accelerate launch LaMed/src/train/train.py \
+accelerate launch -m LaMed.src.train.train \
     --version v0 \
-    --model_name_or_path microsoft/Phi-3-mini-4k-instruct \
+    --model_name_or_path /home/mamba/ML_project/Testing/Huy/volume_seg/weight/lamed_phi_3_4b \
     --model_type phi3 \
     --lora_enable True \
     --vision_tower vit3d \
-    --pretrain_vision_model ./LaMed/pretrained_model/M3D-CLIP/pretrained_ViT.bin \
-    --pretrain_mm_mlp_adapter ./LaMed/output/LaMed-Phi3-4B-pretrain-0000/mm_projector.bin \
+    --pretrain_vision_model /home/mamba/ML_project/Testing/Huy/volume_seg/weight/m3d_clip/pretrained_ViT.bin \
+    --pretrain_mm_mlp_adapter /home/mamba/ML_project/Testing/Huy/volume_seg/weight/lamed_phi_3_4b/mm_projector.bin \
     --segmentation_module segvol \
-    --pretrain_seg_module ./LaMed/pretrained_model/SegVol/pytorch_model.bin \
+    --pretrain_seg_module /home/mamba/ML_project/Testing/Huy/volume_seg/weight/seg_vol/pytorch_model.bin \
     --bf16 True \
     --output_dir ./LaMed/output/LaMed-Phi3-4B-finetune-0000 \
     --num_train_epochs 5 \
-    --per_device_train_batch_size 8 \
-    --per_device_eval_batch_size 4 \
+    --per_device_train_batch_size 4 \
+    --per_device_eval_batch_size 2 \
     --gradient_accumulation_steps 1 \
     --evaluation_strategy "steps" \
     --eval_accumulation_steps 1 \

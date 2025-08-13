@@ -138,7 +138,7 @@ class CapDataset(Dataset):
 
         self.image_tokens = "<im_patch>" * args.proj_out_num
 
-        with open(args.cap_data_path, 'r') as file:
+        with open(args.seg_data_path, 'r') as file:
             self.json_file = json.load(file)
         self.data_list = self.json_file[mode]
 
@@ -1032,11 +1032,11 @@ class RefSegDataset(Dataset):
         for _ in range(max_attempts):
             try:
                 data = self.data_list.iloc[idx]
-                image_path = os.path.join(self.args.data_root, data["Image"])
+                image_path = os.path.join(self.args.data_root, data["Image"]).replace(".nii.gz",".npy")
 
                 image_array = np.load(image_path)  # 1*32*256*256, normalized
 
-                seg_path = os.path.join(self.args.data_root, data["Mask"])
+                seg_path = os.path.join(self.args.data_root, data["Mask"]).replace(".nii.gz",".npy")
                 seg_array = np.load(seg_path)
                 seg_array = (seg_array == data["Mask_ID"]).astype(np.int8)
 
@@ -1107,10 +1107,10 @@ class MultiSegDataset(Dataset):
         self.dataset_info = dataset_info
 
         self.ds_list = []
-        # self.ds_list.append(RefSegDataset(args, tokenizer, mode=mode))
-        for dataset_code in self.dataset_info.keys():
-            self.ds_list.append(SegDataset(args, tokenizer, tag=dataset_code, description=False, mode=mode))
-            self.ds_list.append(SegDataset(args, tokenizer, tag=dataset_code, description=True, mode=mode))
+        self.ds_list.append(RefSegDataset(args, tokenizer, mode=mode))
+        # for dataset_code in self.dataset_info.keys():
+            # self.ds_list.append(SegDataset(args, tokenizer, tag=dataset_code, description=False, mode=mode))
+            # self.ds_list.append(SegDataset(args, tokenizer, tag=dataset_code, description=True, mode=mode))
         self.dataset = ConcatDataset(self.ds_list)
 
     def __len__(self):
@@ -1180,12 +1180,12 @@ class UniDatasets(Dataset):
     def __init__(self, args, tokenizer, mode='train'):
         super(UniDatasets, self).__init__()
         self.ds_list = [
-            CapDataset(args, tokenizer, mode),
-            VQADataset(args, tokenizer, close_ended=True, mode=mode),
-            VQADataset(args, tokenizer, close_ended=False, mode=mode),
-            VQAYNDataset(args, tokenizer, mode=mode),
-            MultiPosDataset(args, tokenizer, mode),
-            # MultiSegDataset(args, tokenizer, mode),
+            # CapDataset(args, tokenizer, mode),
+            # VQADataset(args, tokenizer, close_ended=True, mode=mode),
+            # VQADataset(args, tokenizer, close_ended=False, mode=mode),
+            # VQAYNDataset(args, tokenizer, mode=mode),
+            # MultiPosDataset(args, tokenizer, mode),
+            MultiSegDataset(args, tokenizer, mode),
             # MultiSegDataset(args, tokenizer, mode),
         ]
         self.dataset = ConcatDataset(self.ds_list)

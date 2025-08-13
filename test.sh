@@ -1,0 +1,1 @@
+CUDA_VISIBLE_DEVICES=2 python visualize_seg.py

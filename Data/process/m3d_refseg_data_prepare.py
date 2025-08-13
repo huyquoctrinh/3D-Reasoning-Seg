@@ -4,8 +4,8 @@ import numpy as np
 import monai.transforms as mtf
 import shutil
 
-root_dir = "PATH/M3D_RefSeg/"
-output_dir = "PATH/M3D_RefSeg_npy/"
+root_dir = "/home/mamba/ML_project/Testing/Huy/volume_seg/dataset/m3d_ref_seg/M3D_RefSeg/"
+output_dir = "/home/mamba/ML_project/Testing/Huy/volume_seg/dataset/m3d_ref_seg/M3D_RefSeg_npy/"
 
 
 transforms = mtf.Compose([

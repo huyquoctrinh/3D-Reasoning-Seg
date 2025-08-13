@@ -32,7 +32,7 @@ def seed_everything(seed):
 
 def parse_args(args=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument('--model_name_or_path', type=str, default="GoodBaiBai88/M3D-LaMed-Llama-2-7B", choices=[])
+    parser.add_argument('--model_name_or_path', type=str, default="/home/mamba/ML_project/Testing/Huy/volume_seg/weight/m3d", choices=[])
     parser.add_argument('--max_length', type=int, default=512)
     parser.add_argument('--max_new_tokens', type=int, default=256)
     parser.add_argument('--do_sample', type=bool, default=False)
@@ -41,13 +41,13 @@ def parse_args(args=None):
     parser.add_argument('--device', type=str, default="cuda", choices=["cuda", "cpu"])
 
     # data
-    parser.add_argument('--data_root', type=str, default="./Data/data")
-    parser.add_argument('--seg_data_path', type=str, default="./Data/data/M3D_Seg_npy/")
-    parser.add_argument('--term_dict_path', type=str, default="./Data/data/M3D_Seg_npy/term_dictionary.json")
+    parser.add_argument('--data_root', type=str, default="/home/mamba/ML_project/Testing/Huy/volume_seg/dataset/m3d_ref_seg")
+    parser.add_argument('--seg_data_path', type=str, default="/home/mamba/ML_project/Testing/Huy/volume_seg/dataset/m3d_ref_seg/M3D_RefSeg_npy")
+    parser.add_argument('--term_dict_path', type=str, default="/home/mamba/ML_project/Testing/Huy/volume_seg/dataset/m3d_ref_seg/M3D_RefSeg_npy//term_dictionary.json")
 
-    parser.add_argument('--output_dir', type=str, default="./LaMed/output/LaMed-finetune-0000/eval_seg/")
-    parser.add_argument('--res', type=bool, default=False, help="RES (Referring Expression Segmentation) or SS (Segmantic Segmentation)")
-    parser.add_argument('--dataset_id', type=str, default='0011', help="Which test dataset", choices=['0003', '0011', '0012'])
+    parser.add_argument('--output_dir', type=str, default="./output/LaMed-finetune-0000/eval_seg/")
+    parser.add_argument('--res', type=bool, default=True, help="RES (Referring Expression Segmentation) or SS (Segmantic Segmentation)")
+    parser.add_argument('--dataset_id', type=str, default='0011', help="Which test dataset", choices=['0003', '0011', '0012','0139'])
     parser.add_argument('--vis', type=bool, default=False)
 
     parser.add_argument('--seg_enable', type=bool, default=True)

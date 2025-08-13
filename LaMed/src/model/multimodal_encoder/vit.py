@@ -125,10 +125,6 @@ class ViT(nn.Module):
         #     x = self.classification_head(x[:, 0])
         return x, hidden_states_out
 
-
-
-
-
 class ViT3DTower(nn.Module):
     def __init__(self, config):
         super().__init__()

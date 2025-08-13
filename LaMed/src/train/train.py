@@ -56,22 +56,22 @@ class ModelArguments:
 
 @dataclass
 class DataArguments:
-    data_root: str = field(default="./Data/data/", metadata={"help": "Root directory for all data."})
+    data_root: str = field(default="/home/mamba/ML_project/Testing/Huy/volume_seg/dataset/m3d_ref_seg/M3D_RefSeg_npy/", metadata={"help": "Root directory for all data."})
 
     # caption data
-    cap_data_path: str = field(default="./Data/data/M3D_Cap_npy/M3D_Cap.json", metadata={"help": "Path to caption data."})
+    # cap_data_path: str = field(default="./Data/data/M3D_Cap_npy/M3D_Cap.json", metadata={"help": "Path to caption data."})
 
     # VQA data
-    vqa_data_train_path: str = field(default="./Data/data/M3D-VQA/M3D_VQA_train.csv", metadata={"help": "Path to training VQA data."})
-    vqa_data_val_path: str = field(default="./Data/data/M3D-VQA/M3D_VQA_val.csv", metadata={"help": "Path to validation VQA data."})
-    vqa_data_test_path: str = field(default="./Data/data/M3D-VQA/M3D_VQA_test.csv", metadata={"help": "Path to testing VQA data."})
+    # vqa_data_train_path: str = field(default="/home/mamba/ML_project/Testing/Huy/volume_seg/dataset/m3d_vqa/M3D_VQA_train.csv", metadata={"help": "Path to training VQA data."})
+    # vqa_data_val_path: str = field(default="/home/mamba/ML_project/Testing/Huy/volume_seg/dataset/m3d_vqa/M3D_VQA_val.csv", metadata={"help": "Path to validation VQA data."})
+    # vqa_data_test_path: str = field(default="/home/mamba/ML_project/Testing/Huy/volume_seg/dataset/m3d_vqa/M3D_VQA_test.csv", metadata={"help": "Path to testing VQA data."})
 
-    vqa_yn_data_train_path: str = field(default="./Data/data/M3D-VQA/M3D_VQA_yn_train.csv", metadata={"help": "Path to training VQA Yes or No data."})
+    # vqa_yn_data_train_path: str = field(default="./Data/data/M3D-VQA/M3D_VQA_yn_train.csv", metadata={"help": "Path to training VQA Yes or No data."})
 
     # positioning & segmentation data
-    seg_data_path: str = field(default="./Data/data/M3D_Seg_npy/", metadata={"help": "Path to segmentation data."})
-    refseg_data_train_path: str = field(default="./Data/data/M3D_RefSeg_npy/M3D_RefSeg.csv", metadata={"help": "Path to refering segmentation data."})
-    refseg_data_test_path: str = field(default="./Data/data/M3D_RefSeg_npy/M3D_RefSeg_test.csv", metadata={"help": "Path to refering segmentation data."})
+    seg_data_path: str = field(default="/home/mamba/ML_project/Testing/Huy/volume_seg/dataset/m3d_ref_seg/M3D_RefSeg_all.csv", metadata={"help": "Path to segmentation data."})
+    refseg_data_train_path: str = field(default="/home/mamba/ML_project/Testing/Huy/volume_seg/dataset/m3d_ref_seg/M3D_RefSeg_train.csv", metadata={"help": "Path to refering segmentation data."})
+    refseg_data_test_path: str = field(default="/home/mamba/ML_project/Testing/Huy/volume_seg/dataset/m3d_ref_seg/M3D_RefSeg_test.csv", metadata={"help": "Path to refering segmentation data."})
 
 
 @dataclass
@@ -83,7 +83,7 @@ class TrainingArguments(transformers.TrainingArguments):
     lora_dropout: float = 0.05
     lora_weight_path: str = ""
     lora_bias: str = "none"
-
+    find_unused_parameters: bool = True
     cache_dir: Optional[str] = field(default=None)
     remove_unused_columns: bool = field(default=False)
     model_max_length: int = field(
@@ -98,7 +98,7 @@ class TrainingArguments(transformers.TrainingArguments):
     ddp_timeout: int = 128000
     ddp_find_unused_parameters: bool = False
     optim: str = field(default="adamw_torch")
-
+    ddp_find_unused_parameters: bool = True
     # This is set up to facilitate debugging, pls config these in bash file in training.
     bf16: bool = True
     output_dir: str = "./LaMed/output/LaMed-pretrain-test"
@@ -384,19 +384,19 @@ def main():
     else:
         train_dataset = UniDatasets(data_args, tokenizer, mode='train')
 
-    eval_dataset = CapDataset(data_args, tokenizer, mode='validation')
+    eval_dataset = UniDatasets(data_args, tokenizer, mode='validation')
     data_collator = DataCollator(data_args.seg_enable)
 
     rank0_print("="*20 + " Training " + "="*20)
     trainer = LaMedTrainer(
-                            model=model,
-                            args=training_args,
-                            data_collator=data_collator,
-                            train_dataset=train_dataset,
-                            eval_dataset=eval_dataset,
-                            compute_metrics=compute_metrics,
-                            preprocess_logits_for_metrics=preprocess_logits_for_metrics
-                      )
+        model=model,
+        args=training_args,
+        data_collator=data_collator,
+        train_dataset=train_dataset,
+        eval_dataset=eval_dataset,
+        compute_metrics=compute_metrics,
+        preprocess_logits_for_metrics=preprocess_logits_for_metrics
+    )
 
     trainer.train()
     trainer.save_state()
